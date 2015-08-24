@@ -54,4 +54,4 @@ You can send more than one value per field, separating them with commas.
 - Example call - `http://yourapi.com/users?id=1&name=Alex`
 - Result - `Select * from users where id = 1 and name = 'Alex';`
 
-[← Installation](https://github.com/rlacerda83/lumen-api-query-parser/wiki/Installation) | [Running Tests →](https://github.com/rlacerda83/lumen-api-query-parser/wiki/Running-Tests)
+[← Installation](https://github.com/rlacerda83/lumen-api-query-parser/wiki/Installation)
