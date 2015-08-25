@@ -20,4 +20,4 @@ composer require rlacerda83/query-parser:1.0.x@dev
 > At this time the package is still in a developmental stage and as such does not have a **stable** release.
 > You may need to set your `minimum-stability` to `dev`.
 
-[Usage →](https://github.com/dingo/api/wiki/Usage)
+[Usage →](https://github.com/lumen-api-query-parser/wiki/Usage)
