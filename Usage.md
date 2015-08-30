@@ -54,4 +54,15 @@ You can send more than one value per field, separating them with commas.
 - Example call - `http://yourapi.com/users?id=1&name=Alex`
 - Result - `Select * from users where id = 1 and name = 'Alex';`
 
+### Limiting columns:
+To limit columns, you need only send a parameter called columns, and the value should be the field you want to return.
+
+**Example 1**:
+- Example call - `http://yourapi.com/users?columns=id`
+- Result - `Select id from users;`
+
+**Example 2**:
+- Example call - `http://yourapi.com/users?columns=id,to,from`
+- Result - `Select id,to,from from users;`
+
 [← Installation](https://github.com/rlacerda83/lumen-api-query-parser/wiki/Installation)
