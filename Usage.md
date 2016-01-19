@@ -3,7 +3,7 @@ Add the Query Parser in the controllers you need and simply instantiate passing 
 ```php
 use QueryParser\ParserRequest;
 
-$QueryParser = new ParserRequest($request, $model);
+$QueryParser = ParserRequestFactory::createParser($request, $model);
 $queryBuilder = $QueryParser->parser();
 ```
 The function parser return a instance of QueryBuilder.
