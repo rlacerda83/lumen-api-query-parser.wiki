@@ -1,7 +1,6 @@
 Add the Query Parser in the controllers you need and simply instantiate passing the Request and the Model.
 
 ```php
-use QueryParser\ParserRequest;
 
 $QueryParser = ParserRequestFactory::createParser($request, $model);
 $queryBuilder = $QueryParser->parser();
