@@ -1,9 +1,8 @@
 Add the Query Parser in the controllers you need and simply instantiate passing the Request and the Model.
 
 ```php
-
-$QueryParser = ParserRequestFactory::createParser($request, $model);
-$queryBuilder = $QueryParser->parser();
+$queryParser = ParserRequestFactory::createParser($request, $model);
+$queryBuilder = $queryParser->parser();
 ```
 The function parser return a instance of QueryBuilder.
 
@@ -62,6 +61,27 @@ To limit columns, you need only send a parameter called columns, and the value s
 
 **Example 2**:
 - Example call - `http://yourapi.com/users?columns=id,to,from`
-- Result - `Select id,to,from from users;`
+- Result - `select id,to,from from users;`
+
+### Working with join:
+
+To access the fields of a join you need to inform the table through the **addTables()** method;
+
+```php
+$queryParser = ParserRequestFactory::createParser($request, $model);
+$queryParser->addTables(['join_table']);
+$queryBuilder = $queryParser->parser();
+```
+
+In the query string the table name must come before the field name, separated by **|**.
+
+**Example 1**:
+- Example call - `http://yourapi.com/users?id=1&users_address|country=BR`
+- Result: 
+``` sql
+select users.id from users
+inner join users_address on users_address.user_id = users.id
+where users.id = 1 and users_address.country=BR;
+```
 
 [← Installation](https://github.com/rlacerda83/lumen-api-query-parser/wiki/Installation)
