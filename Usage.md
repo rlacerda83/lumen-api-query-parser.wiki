@@ -79,7 +79,7 @@ In the query string the table name must come before the field name, separated by
 - Example call - `http://yourapi.com/users?id=1&users_address|country=BR`
 - Result: 
 ``` sql
-select users.id from users
+select * from users
 inner join users_address on users_address.user_id = users.id
 where users.id = 1 and users_address.country=BR;
 ```
